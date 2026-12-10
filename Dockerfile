@@ -11,7 +11,7 @@ RUN npm run build
 RUN find dist -type f -size +1k \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.json' \
       -o -name '*.xml' -o -name '*.svg' -o -name '*.txt' -o -name '*.glb' \) -exec gzip -9 -k {} +
 
-FROM nginx:1.29-alpine
+FROM nginx:1.30-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/headers.conf /etc/nginx/headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
