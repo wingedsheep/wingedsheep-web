@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.10,<3.13"
-# dependencies = ["librosa>=0.10", "soundfile"]
+# requires-python = ">=3.12"
+# dependencies = ["librosa>=1.0.1", "soundfile"]
 # ///
 """Find the beats and chord changes in Vincent's guitar recordings, so his hands keep time.
 
