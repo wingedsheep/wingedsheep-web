@@ -29,5 +29,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }
