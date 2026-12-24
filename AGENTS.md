@@ -20,6 +20,8 @@
 - Blender's (east, north) is the scene's (x, −z): scripts write `V(x, 0, -y)`.
 - Clickable = an ancestor with `userData.id` (a Blender custom property `id`), which the Picker
   resolves to its entry in `content.ts`.
+- The order of objects in a GLB is up to Blender's exporter (5.3 sorts them by name, 5.1 didn't):
+  look things up by name, id or tag, never by position or "the first one".
 - Animals, sightings and the week's props are templates in the GLB, parked out of sight under a
   root tagged `fauna=<name>` or `holiday=<occasion>`, and brought out by the runtime.
 - The pixel renderer draws small things only a few texels big, mostly outline. Check new

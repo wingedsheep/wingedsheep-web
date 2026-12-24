@@ -85,7 +85,9 @@ export class Island {
     let terrain: THREE.Mesh | undefined;
     root.traverse((o) => {
       const x = o.userData;
-      if (x.id && !this.named.has(x.id)) this.named.set(x.id, o);
+      // an id on several things (Vincent surfing, and his board) is the one it's named after: the
+      // order they come in is up to Blender's exporter
+      if (x.id && (!this.named.has(x.id) || o.name === x.id)) this.named.set(x.id, o);
       if (x.light) {
         this.lights.push({
           position: o.getWorldPosition(new THREE.Vector3()),
