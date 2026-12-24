@@ -71,7 +71,9 @@ def export(name: str):
         export_extras=True,
         export_yup=True,
         export_apply=True,
-        export_vertex_color="ACTIVE",
+        # the colour layer the material's own node names (the terrain's "Col"). Not "ACTIVE": a layer made
+        # in bmesh is never the active one, and Blender 5.3 then writes a white COLOR_0 in its place
+        export_vertex_color="MATERIAL",
         export_lights=False,
         export_cameras=False,
         export_animation_mode="ACTIONS",
